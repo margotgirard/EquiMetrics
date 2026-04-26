@@ -1,0 +1,68 @@
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.container:has(.cards) { padding-top: 100px; padding-bottom: 100px; }
+.container:has(h2) {
+  padding-top: 80px;
+  padding-bottom: 100px;
+  border-top: 1px solid rgba(201,168,76,.12);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201,168,76,.18);
+  border-radius: var(--radius);
+  background: var(--navy-mid);
+  transition: border-color var(--trans), transform var(--trans);
+  cursor: pointer;
+}
+.card:hover { border-color: var(--gold); transform: translateY(-6px); }
+.card img {
+  display: block; width: 100%; height: 260px; object-fit: cover;
+  transition: transform .55s ease;
+  filter: brightness(.82) saturate(.9);
+}
+.card:hover img { transform: scale(1.06); filter: brightness(.7) saturate(1.1); }
+.card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(8,12,16,.88) 0%, rgba(8,12,16,.1) 55%, transparent 100%);
+  pointer-events: none;
+}
+.card h3 {
+  position: relative; z-index: 2;
+  font-family: var(--font-display); font-size: 1.45rem; font-weight: 400;
+  color: var(--white); padding: 20px 24px 24px;
+  border-top: 1px solid rgba(201,168,76,.15);
+  transition: color var(--trans);
+}
+.card:hover h3 { color: var(--gold-light); }
+.card h3::after {
+  content: ''; display: block; width: 32px; height: 1px;
+  background: var(--gold); margin-top: 10px; transition: width var(--trans);
+}
+.card:hover h3::after { width: 64px; }
+
+h2 {
+  font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300; color: var(--white); margin-bottom: 48px;
+  position: relative; display: inline-block;
+}
+h2::after {
+  content: ''; position: absolute; left: 0; bottom: -10px;
+  width: 50px; height: 2px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+[data-tf-widget] {
+  border: 1px solid rgba(201,168,76,.2);
+  border-radius: var(--radius);
+  background: var(--navy-mid);
+  overflow: hidden;
+}

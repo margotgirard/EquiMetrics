@@ -1,0 +1,47 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap');
+
+/* Components */
+@import 'components/container.css';
+@import 'components/banner.css';
+@import 'components/button.css';
+@import url("components/avatar.css");
+
+/* Global style */
+:root {
+  --navy:       #0d1b2a;
+  --navy-mid:   #162338;
+  --navy-light: #1e3050;
+  --gold:       #c9a84c;
+  --gold-light: #e2c97e;
+  --gold-dim:   #8a6f2e;
+  --cream:      #f5f0e8;
+  --white:      #ffffff;
+  --black:      #080c10;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Josefin Sans', sans-serif;
+  --radius: 4px;
+  --trans: 0.35s cubic-bezier(.25,.46,.45,.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Responsive */
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .cards { grid-template-columns: 1fr; } .banner h1 { font-size: 2.2rem; } }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
